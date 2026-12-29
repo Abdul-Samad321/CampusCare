@@ -32,6 +32,7 @@ export function LoginExperience({ demoAccounts }: LoginExperienceProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [demoStatus, setDemoStatus] = useState("");
   const [fieldErrors, setFieldErrors] = useState<{
     email?: string;
     password?: string;
@@ -119,12 +120,29 @@ export function LoginExperience({ demoAccounts }: LoginExperienceProps) {
   function fillDemo(account: DemoAccount) {
     setEmail(account.email);
     setPassword(account.password);
+    setDemoStatus(
+      `Ready: ${account.name} (${account.role}) - tap Sign in securely`,
+    );
     setFieldErrors({});
     setLoginError("");
+
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      const scrollTargets = [
+        document.querySelector<HTMLElement>("main"),
+        document.documentElement,
+        document.body,
+      ];
+      const scrolledElement = scrollTargets.find(
+        (element) => element && element.scrollTop > 0,
+      );
+      scrolledElement?.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 sm:px-8 sm:py-10">
+    <main className="relative flex min-h-screen w-full max-w-full items-center justify-center overflow-hidden overflow-x-hidden px-4 py-8 sm:px-8 sm:py-10">
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(ellipse_at_top,_#dbeafe_0%,_#f8fafc_58%,_transparent_82%)]" />
       <div className="pointer-events-none absolute -left-28 top-1/3 -z-10 size-72 rounded-full bg-indigo-100/50 blur-3xl" />
       <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-6 lg:grid-cols-2">
@@ -155,7 +173,11 @@ export function LoginExperience({ demoAccounts }: LoginExperienceProps) {
             Use your university account to manage campus care requests.
           </p>
 
-          <form className="mt-7 space-y-4" onSubmit={handleSubmit} noValidate>
+          <form
+            className="mt-7 space-y-4"
+            onSubmit={handleSubmit}
+            noValidate
+          >
             <div>
               <label
                 className="mb-1.5 block text-sm font-semibold text-slate-700"
@@ -170,6 +192,7 @@ export function LoginExperience({ demoAccounts }: LoginExperienceProps) {
                 name="email"
                 onChange={(event) => {
                   setEmail(event.target.value);
+                  setDemoStatus("");
                   setFieldErrors((current) => ({ ...current, email: undefined }));
                 }}
                 placeholder="you@campuscare.edu.pk"
@@ -199,6 +222,7 @@ export function LoginExperience({ demoAccounts }: LoginExperienceProps) {
                 name="password"
                 onChange={(event) => {
                   setPassword(event.target.value);
+                  setDemoStatus("");
                   setFieldErrors((current) => ({
                     ...current,
                     password: undefined,
@@ -235,6 +259,16 @@ export function LoginExperience({ demoAccounts }: LoginExperienceProps) {
                 </motion.p>
               ) : null}
             </AnimatePresence>
+
+            {demoStatus ? (
+              <p
+                aria-live="polite"
+                className="rounded-lg border border-blue-100 bg-blue-50 px-3.5 py-2.5 text-xs font-medium text-blue-800"
+                role="status"
+              >
+                {demoStatus}
+              </p>
+            ) : null}
 
             <button
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-70"
