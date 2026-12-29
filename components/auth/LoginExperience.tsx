@@ -285,7 +285,7 @@ export function LoginExperience({ demoAccounts }: LoginExperienceProps) {
                   Quick demo access
                 </h3>
                 <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-700">
-                  Development
+                  Demo access
                 </span>
               </div>
               <div className="space-y-2.5">
@@ -362,7 +362,7 @@ export function LoginExperience({ demoAccounts }: LoginExperienceProps) {
                 University sign-in
               </p>
               <p className="mt-1 text-sm leading-6 text-blue-900/75">
-                Demo credentials and the demo seeder are disabled in production.
+                Demo access is not configured for this deployment.
               </p>
             </div>
           )}
